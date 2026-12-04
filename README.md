@@ -124,6 +124,16 @@ Luego puedes empaquetar esa carpeta con **Inno Setup** o **NSIS** para generar u
 - No incluye Biblias/confesiones/catecismos; se descargan desde GitHub.
 - En Windows 10/11 normalmente WebView2 ya está disponible.
 
+## AppImage (Linux)
+
+Requiere `appimage-builder` y acceso al código fuente de Biblia-APP.
+
+```bash
+bash packaging/build-appimage.sh 1.0.0 /ruta/al/codigo/Biblia-APP
+```
+
+La receta está en `packaging/AppImageBuilder.yml`. Puede requerir ajustes según la distro/entorno de build.
+
 ## Tarball fuente
 
 Para otros empaquetados o instalación manual desde código:

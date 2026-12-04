@@ -1,0 +1,66 @@
+version: 1
+script:
+  - rm -rf AppDir || true
+  - mkdir -p AppDir/usr/share/biblia-app
+  - mkdir -p AppDir/usr/bin
+  - mkdir -p AppDir/usr/share/applications
+  - mkdir -p AppDir/usr/share/icons/hicolor/scalable/apps
+  - cp biblia_app.py main.py index.html actualizar_biblias.py actualizar_confesiones.py AppDir/usr/share/biblia-app/
+  - if [ -f biblias-info.json ]; then cp biblias-info.json AppDir/usr/share/biblia-app/; fi
+  - |
+    cat > AppDir/usr/bin/biblia-app <<'SH'
+    #!/usr/bin/env bash
+    exec python3 /usr/share/biblia-app/biblia_app.py "$@"
+    SH
+  - chmod +x AppDir/usr/bin/biblia-app
+  - |
+    cat > AppDir/usr/share/applications/biblia-app.desktop <<'DESK'
+    [Desktop Entry]
+    Type=Application
+    Name=Biblia
+    Comment=Leer la Biblia, confesiones de fe y catecismos
+    Exec=biblia-app
+    Icon=biblia-app
+    Terminal=false
+    Categories=Education;Utility;
+    DESK
+  - |
+    cat > AppDir/usr/share/icons/hicolor/scalable/apps/biblia-app.svg <<'SVG'
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="12" fill="#8a4b16"/>
+      <path d="M18 14h22a6 6 0 0 1 6 6v30H24a6 6 0 0 0-6 6V14z" fill="#fffaf2"/>
+      <path d="M24 14v36a6 6 0 0 0-6 6V20a6 6 0 0 1 6-6z" fill="#f0e0cc"/>
+      <path d="M28 24h12v3H28zm0 7h12v3H28zm0 7h9v3h-9z" fill="#8a4b16"/>
+    </svg>
+    SVG
+
+AppDir:
+  path: ./AppDir
+  app_info:
+    id: biblia-app
+    name: Biblia
+    icon: biblia-app
+    version: "1.0.0"
+    exec: usr/bin/biblia-app
+    exec_args: $@
+  apt:
+    arch: amd64
+    sources:
+      - sourceline: deb [arch=amd64] http://archive.ubuntu.com/ubuntu/ jammy main universe
+        key_url: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x871920D1991BC93C
+    include:
+      - python3
+      - python3-gi
+      - python3-gi-cairo
+      - gir1.2-gtk-3.0
+      - gir1.2-webkit2-4.1
+      - libwebkit2gtk-4.1-0
+    exclude: []
+  runtime:
+    env:
+      PYTHONHOME: '${APPDIR}/usr'
+      PYTHONPATH: '${APPDIR}/usr/lib/python3/dist-packages'
+
+AppImage:
+  arch: x86_64
+  update-information: guess
