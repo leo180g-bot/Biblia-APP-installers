@@ -1,0 +1,4 @@
+0000000000000000000000000000000000000000 dadc363c906bb15d4e131927a9e6c6a414970f34 Biblia-APP <noreply@localhost> 1796357642 -0500	commit (initial): Repositorio inicial de instaladores
+dadc363c906bb15d4e131927a9e6c6a414970f34 0d88b048250d32f8e67a09e17a7277d458d9b6ba Biblia-APP <noreply@localhost> 1796357866 -0500	commit: Actualizar README detallado de instaladores
+0d88b048250d32f8e67a09e17a7277d458d9b6ba add2034c4173cc3302aba680b7fd7a3a5882065f Biblia-APP <noreply@localhost> 1796359710 -0500	commit: Agregar script de build para Windows
+add2034c4173cc3302aba680b7fd7a3a5882065f 0ded4d3aef4d5b0e67d7078ea529b1362b70bc7d Biblia-APP <noreply@localhost> 1796360273 -0500	commit: Agregar workflow de GitHub Actions para build de Windows
