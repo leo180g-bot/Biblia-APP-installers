@@ -1,1 +1,73 @@
+name: Build Windows
 
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión (ej. 1.0.0)"
+        required: false
+        default: "1.0.0"
+      app_ref:
+        description: "Ref del repo Biblia-APP (branch/tag/sha)"
+        required: false
+        default: "main"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout instaladores
+        uses: actions/checkout@v4
+
+      - name: Checkout código de la app
+        uses: actions/checkout@v4
+        with:
+          repository: leo180g-bot/Biblia-APP
+          ref: ${{ inputs.app_ref }}
+          path: app-src
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pywebview pyinstaller
+
+      - name: Preparar archivos
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build-win | Out-Null
+          Copy-Item app-src/biblia_app.py build-win/
+          Copy-Item app-src/main.py build-win/
+          Copy-Item app-src/index.html build-win/
+          Copy-Item app-src/actualizar_biblias.py build-win/
+          Copy-Item app-src/actualizar_confesiones.py build-win/
+          if (Test-Path app-src/biblias-info.json) { Copy-Item app-src/biblias-info.json build-win/ }
+
+      - name: Construir con PyInstaller
+        shell: pwsh
+        working-directory: build-win
+        run: |
+          pyinstaller --noconfirm --clean --windowed --name Biblia `
+            --add-data "index.html;." `
+            --add-data "actualizar_biblias.py;." `
+            --add-data "actualizar_confesiones.py;." `
+            --add-data "biblias-info.json;." `
+            --add-data "main.py;." `
+            biblia_app.py
+
+      - name: Empaquetar ZIP
+        shell: pwsh
+        run: |
+          $v = "${{ inputs.version }}"
+          New-Item -ItemType Directory -Force -Path windows | Out-Null
+          Compress-Archive -Path build-win/dist/Biblia/* -DestinationPath "windows/Biblia-$v-windows-x64.zip" -Force
+
+      - name: Subir artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Biblia-windows-${{ inputs.version }}
+          path: windows/Biblia-${{ inputs.version }}-windows-x64.zip
