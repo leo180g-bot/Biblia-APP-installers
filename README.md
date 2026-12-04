@@ -105,6 +105,25 @@ También puedes copiar el `PKGBUILD` desde `packaging/arch/` y construirlo con `
 sudo pacman -R biblia-app
 ```
 
+## Windows (EXE / instalador)
+
+### Construir en Windows
+
+Requiere Windows con Python 3.8+ instalado. El script usa PyInstaller y `pywebview` (WebView2).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\packaginguild-windows.ps1
+```
+
+Salida: `dist\Biblia\Biblia.exe`
+
+Luego puedes empaquetar esa carpeta con **Inno Setup** o **NSIS** para generar un instalador `.exe`.
+
+### Notas
+
+- No incluye Biblias/confesiones/catecismos; se descargan desde GitHub.
+- En Windows 10/11 normalmente WebView2 ya está disponible.
+
 ## Tarball fuente
 
 Para otros empaquetados o instalación manual desde código:
