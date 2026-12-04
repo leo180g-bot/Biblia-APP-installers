@@ -1,0 +1,17 @@
+Package: biblia-app
+Version: 1.0.1
+Section: education
+Priority: optional
+Architecture: all
+Installed-Size: 164
+Depends: python3 (>= 3.8), python3-webview, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 | gir1.2-webkit2-4.0
+Recommends: wl-clipboard | xclip | xsel
+Maintainer: Biblia-APP <noreply@localhost>
+Homepage: https://github.com/leo180g-bot/Biblia-APP
+Description: Lector Bíblico, aplicación de escritorio para leer la Biblia
+ Lector Bíblico es una aplicación de escritorio para Linux para leer la Biblia,
+ confesiones de fe y catecismos.
+ .
+ Este paquete no incluye módulos de Biblias, confesiones ni catecismos.
+ Esos contenidos se descargan desde GitHub y se guardan en el directorio
+ de datos del usuario.

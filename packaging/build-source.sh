@@ -4,7 +4,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
+SRC="${2:-$ROOT}"
 NAME="biblia-app-$VERSION"
 OUT_DIR="$ROOT/build/source"
 STAGE="$OUT_DIR/$NAME"
@@ -14,7 +15,7 @@ rm -rf "$STAGE"
 mkdir -p "$STAGE"
 
 for f in biblia_app.py main.py index.html actualizar_biblias.py actualizar_confesiones.py biblias-info.json README.md; do
-  [ -f "$ROOT/$f" ] && install -m 0644 "$ROOT/$f" "$STAGE/$f" || true
+  [ -f "$SRC/$f" ] && install -m 0644 "$SRC/$f" "$STAGE/$f" || true
 done
 
 mkdir -p "$OUT_DIR"

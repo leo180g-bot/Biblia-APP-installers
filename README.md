@@ -1,6 +1,6 @@
-# Biblia-APP - Instaladores
+# Lector Bíblico (Biblia-APP) - Instaladores
 
-Repositorio de instaladores y empaquetado para **Biblia-APP**, una aplicación de escritorio para Linux para leer la Biblia, con confesiones de fe y catecismos.
+Repositorio de instaladores y empaquetado para **Lector Bíblico** (Biblia-APP), una aplicación de escritorio para Linux para leer la Biblia, con confesiones de fe y catecismos.
 
 Los paquetes instalan la aplicación de escritorio (ventana nativa, sin navegador).  
 Los módulos de Biblias, confesiones de fe y catecismos **no se incluyen** en los paquetes: se descargan desde GitHub y se guardan en el directorio de datos del usuario.
@@ -20,23 +20,23 @@ Repositorio: carpeta [`apt/`](./apt/) dentro de este proyecto.
 ### Instalar un `.deb` local
 
 ```bash
-sudo apt install ./build/deb/biblia-app_1.0.0_all.deb
+sudo apt install ./build/deb/biblia-app_1.0.1_all.deb
 ```
 
 O bien:
 
 ```bash
-sudo dpkg -i ./build/deb/biblia-app_1.0.0_all.deb
+sudo dpkg -i ./build/deb/biblia-app_1.0.1_all.deb
 sudo apt-get install -f
 ```
 
 ### Construir el `.deb`
 
 ```bash
-bash packaging/build-deb.sh 1.0.0
+bash packaging/build-deb.sh 1.0.1 /ruta/al/codigo/Biblia-APP
 ```
 
-Salida: `build/deb/biblia-app_1.0.0_all.deb`
+Salida: `build/deb/biblia-app_1.0.1_all.deb`
 
 ### Actualizar / desinstalar
 
@@ -62,15 +62,15 @@ El spec de RPM está en [`packaging/rpm/`](./packaging/rpm/).
 ```bash
 # Fedora/RHEL
 sudo dnf install rpm-build
-bash packaging/build-rpm.sh 1.0.0
-sudo dnf install ./build/rpm/RPMS/noarch/biblia-app-1.0.0-1*.noarch.rpm
+bash packaging/build-rpm.sh 1.0.1 /ruta/al/codigo/Biblia-APP
+sudo dnf install ./build/rpm/RPMS/noarch/biblia-app-1.0.1-1*.noarch.rpm
 ```
 
 ```bash
 # openSUSE
 sudo zypper install rpm-build
-bash packaging/build-rpm.sh 1.0.0
-sudo zypper install ./build/rpm/RPMS/noarch/biblia-app-1.0.0-1*.noarch.rpm
+bash packaging/build-rpm.sh 1.0.1
+sudo zypper install ./build/rpm/RPMS/noarch/biblia-app-1.0.1-1*.noarch.rpm
 ```
 
 ### Desinstalar
@@ -92,7 +92,7 @@ El PKGBUILD está en [`packaging/arch/`](./packaging/arch/).
 ```bash
 git clone https://github.com/leo180g-bot/Biblia-APP-installers.git
 cd Biblia-APP-installers
-bash packaging/build-arch.sh 1.0.0
+bash packaging/build-arch.sh 1.0.1 /ruta/al/codigo/Biblia-APP
 cd build/arch
 makepkg -si
 ```
@@ -129,7 +129,7 @@ Luego puedes empaquetar esa carpeta con **Inno Setup** o **NSIS** para generar u
 Requiere `appimage-builder` y acceso al código fuente de Biblia-APP.
 
 ```bash
-bash packaging/build-appimage.sh 1.0.0 /ruta/al/codigo/Biblia-APP
+bash packaging/build-appimage.sh 1.0.1 /ruta/al/codigo/Biblia-APP
 ```
 
 La receta está en `packaging/AppImageBuilder.yml`. Puede requerir ajustes según la distro/entorno de build.
@@ -139,10 +139,10 @@ La receta está en `packaging/AppImageBuilder.yml`. Puede requerir ajustes segú
 Para otros empaquetados o instalación manual desde código:
 
 ```bash
-bash packaging/build-source.sh 1.0.0
+bash packaging/build-source.sh 1.0.1 /ruta/al/codigo/Biblia-APP
 ```
 
-Salida: `build/source/biblia-app-1.0.0.tar.gz`
+Salida: `build/source/biblia-app-1.0.1.tar.gz`
 
 ## Ejecutar
 

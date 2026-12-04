@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lector Bíblico
+Comment=Leer la Biblia, confesiones de fe y catecismos
+Exec=biblia-app
+Icon=accessories-dictionary
+Terminal=false
+Categories=Education;Literature;Utility;
+Keywords=Biblia;Bible;Confesiones;Catecismos;
+StartupNotify=true

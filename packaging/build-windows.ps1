@@ -3,10 +3,10 @@
 #
 # Uso:
 #   powershell -ExecutionPolicy Bypass -File .\packaging\build-windows.ps1
-#   powershell -ExecutionPolicy Bypass -File .\packaging\build-windows.ps1 -Version 1.0.0
+#   powershell -ExecutionPolicy Bypass -File .\packaging\build-windows.ps1 -Version 1.0.1
 
 param(
-  [string]$Version = "1.0.0"
+  [string]$Version = "1.0.1"
 )
 
 $ErrorActionPreference = "Stop"

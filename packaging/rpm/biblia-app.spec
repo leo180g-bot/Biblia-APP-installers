@@ -1,7 +1,7 @@
 Name:           biblia-app
-Version:        1.0.0
+Version:        1.0.1
 Release:        1%{?dist}
-Summary:        Aplicación de escritorio para leer la Biblia
+Summary:        Lector Bíblico - aplicación para leer la Biblia
 License:        MIT
 URL:            https://github.com/leo180g-bot/Biblia-APP
 BuildArch:      noarch
@@ -14,7 +14,7 @@ Requires:       webkit2gtk4.1
 Recommends:     wl-clipboard
 
 %description
-Biblia-APP es una aplicación de escritorio para Linux para leer la Biblia,
+Lector Bíblico es una aplicación de escritorio para Linux para leer la Biblia,
 confesiones de fe y catecismos.
 
 Este paquete no incluye módulos de Biblias, confesiones ni catecismos.
@@ -49,7 +49,7 @@ cat > %{buildroot}/usr/share/applications/biblia-app.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Biblia
+Name=Lector Bíblico
 Comment=Leer la Biblia, confesiones de fe y catecismos
 Exec=biblia-app
 Icon=accessories-dictionary
@@ -67,4 +67,4 @@ EOF
 
 %changelog
 * Thu Dec 03 2026 Biblia-APP <noreply@localhost> - 1.0.0-1
-- Empaquetado inicial
+- Versión 1.0.1: nombre Lector Bíblico y diálogo Acerca de

@@ -1,8 +1,8 @@
 # Maintainer: Biblia-APP <noreply@localhost>
 pkgname=biblia-app
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
-pkgdesc="Aplicación de escritorio para leer la Biblia, confesiones de fe y catecismos"
+pkgdesc="Lector Bíblico: leer la Biblia, confesiones de fe y catecismos"
 arch=('any')
 url="https://github.com/leo180g-bot/Biblia-APP"
 license=('MIT')
@@ -38,7 +38,7 @@ EOF
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Biblia
+Name=Lector Bíblico
 Comment=Leer la Biblia, confesiones de fe y catecismos
 Exec=biblia-app
 Icon=accessories-dictionary

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Construye un AppImage (Linux). Requiere appimage-builder.
 # Uso:
-#   bash packaging/build-appimage.sh 1.0.0 /ruta/al/codigo/Biblia-APP
+#   bash packaging/build-appimage.sh 1.0.1 /ruta/al/codigo/Biblia-APP
 #
 # El segundo argumento debe apuntar a la carpeta con biblia_app.py, main.py, index.html, etc.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
 SRC="${2:-}"
 
 if [ -z "$SRC" ]; then
@@ -33,7 +33,7 @@ python3 - <<PY
 from pathlib import Path
 p = Path('AppImageBuilder.yml')
 s = p.read_text(encoding='utf-8')
-p.write_text(s.replace('version: "1.0.0"', 'version: "$VERSION"', 1), encoding='utf-8')
+p.write_text(s.replace('version: "1.0.1"', 'version: "$VERSION"', 1), encoding='utf-8')
 PY
 
 appimage-builder --recipe AppImageBuilder.yml

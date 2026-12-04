@@ -17,7 +17,7 @@ script:
     cat > AppDir/usr/share/applications/biblia-app.desktop <<'DESK'
     [Desktop Entry]
     Type=Application
-    Name=Biblia
+    Name=Lector Bíblico
     Comment=Leer la Biblia, confesiones de fe y catecismos
     Exec=biblia-app
     Icon=biblia-app
@@ -38,9 +38,9 @@ AppDir:
   path: ./AppDir
   app_info:
     id: biblia-app
-    name: Biblia
+    name: Lector Bíblico
     icon: biblia-app
-    version: "1.0.0"
+    version: "1.0.1"
     exec: usr/bin/biblia-app
     exec_args: $@
   apt:
